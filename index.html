@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma Liste de Tâches - Check Mode</title>
+    <style>
+        body { background: #667eea; font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; padding-top: 50px; }
+        .todo-box { background: white; width: 350px; padding: 25px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+        h3 { text-align: center; color: #333; }
+        
+        .input-group { display: flex; gap: 5px; margin-bottom: 20px; }
+        input { flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 5px; outline: none; }
+        button#addBtn { background: #667eea; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        
+        ul { list-style: none; padding: 0; }
+        li { 
+            background: #f9f9f9; 
+            padding: 12px; 
+            margin-bottom: 8px; 
+            border-radius: 5px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-left: 4px solid #667eea;
+            cursor: pointer; /* Bach tban t-qder tcliqui 3liha */
+            transition: 0.2s;
+            user-select: none;
+        }
+
+        /* Had l-class ghadi n-zidouh b JS melli t-cliqui */
+        li.completed {
+            text-decoration: line-through;
+            background: #e0e0e0;
+            color: #888;
+            border-left-color: #aaa;
+        }
+
+        .delete-btn { 
+            color: #ff4d4d; 
+            cursor: pointer; 
+            font-weight: bold; 
+            padding: 5px; 
+            font-size: 14px;
+        }
+        .delete-btn:hover { transform: scale(1.2); }
+    </style>
+</head>
+<body>
+    <div class="todo-box">
+        <h3>✅ Mes Tâches</h3>
+        <div class="input-group">
+            <input type="text" id="taskInput" placeholder="Ajouter une tâche...">
+            <button id="addBtn" onclick="addTask()">Ajouter</button>
+        </div>
+        <ul id="taskList"></ul>
+        <p style="font-size: 11px; color: #999; text-align: center;">Cliquez sur une tâche pour la valider</p>
+    </div>
+
+    <script>
+        function addTask() {
+            const input = document.getElementById('taskInput');
+            const val = input.value;
+            
+            if (val.trim() === "") return;
+
+            const li = document.createElement('li');
+            
+            // 1. Nzido l-ktaba
+            li.innerHTML = `<span>${val}</span> <span class="delete-btn" title="Supprimer">X</span>`;
+            
+            // 2. L-logic dyal "Cocher" (melli tcliqui 3la l-li)
+            li.addEventListener('click', function() {
+                this.classList.toggle('completed');
+            });
+
+            // 3. L-logic dyal "Supprimer" (melli tcliqui ghir 3la X)
+            li.querySelector('.delete-btn').addEventListener('click', function(e) {
+                e.stopPropagation(); // Bach may-t-cochach melli t-cliqui 3la X
+                li.remove();
+            });
+
+            document.getElementById('taskList').appendChild(li);
+            input.value = "";
+        }
+
+        // Ajouter b Enter
+        document.getElementById("taskInput").addEventListener("keypress", function(e) {
+            if (e.key === "Enter") addTask();
+        });
+    </script>
+</body>
+</html>
